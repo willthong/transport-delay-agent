@@ -1,0 +1,3 @@
+# Free-only travel APIs: trains precise, flights coarse
+
+Trains use National Rail's free LDBWS, which exposes actual-vs-scheduled departure, delay, and cancellation, and can be polled on the full "nearer = more frequent" cadence. Flights use a free status API (AirLabs), whose free tier caps monthly calls in the low hundreds of requests, so flight polling stays coarse (daily, then hourly, then 10-minute) and is governed by a global monthly budget that degrades gracefully instead of hard-failing. The "nearer = more frequent" promise therefore only fully holds for trains; closing the gap for flights requires paying for a flight API, and the pluggable poller interface leaves that open without rework.
