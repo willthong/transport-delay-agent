@@ -1,0 +1,29 @@
+.git
+.gitignore
+.venv
+.pytest_cache
+.ruff_cache
+.ty_cache
+.mypy_cache
+**/__pycache__
+**/*.py[cod]
+*.egg-info
+dist
+build
+
+# Secrets and local state never belong in the image
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+# Root-level local SQLite state only: src/transport_delay_agent/data/ is package data.
+/data/
+
+# Tests, docs and container files are not needed at runtime
+tests/
+docs/
+Dockerfile
+docker-compose.yml
+.dockerignore

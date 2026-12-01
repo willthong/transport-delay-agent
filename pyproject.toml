@@ -1,0 +1,41 @@
+[project]
+name = "transport-delay-agent"
+version = "0.1.0"
+description = "Watches a Google Calendar for travel and notifies Home Assistant about delayed rail and flight legs."
+requires-python = ">=3.15"
+dependencies = [
+    "pydantic-settings==2.16.3",
+    "httpx==0.29.0",
+    "typesafe-sdk==0.7.6",
+    "tzdata==2026.6",
+]
+
+[project.scripts]
+transport-delay-agent = "transport_delay_agent.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "vcrpy==9.4.2",
+    "ruff==0.17.6",
+    "ty==1.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/transport_delay_agent"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]

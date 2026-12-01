@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <soap:Body>
+    <GetServiceDetailsResponse xmlns="http://thalesgroup.com/RTTI/2015-05-14/ldb/">
+      <GetServiceDetailsResult xmlns="http://thalesgroup.com/RTTI/2015-05-14/ldb/types">
+        <generatedAt>2025-03-03T14:55:00.0000000+00:00</generatedAt>
+        <locationName>London Kings Cross</locationName>
+        <crs>KGX</crs>
+        <operator>London North Eastern Railway</operator>
+        <operatorCode>GR</operatorCode>
+        <locations>
+          <location>
+            <locationName>London Kings Cross</locationName>
+            <crs>KGX</crs>
+            <std>15:00</std>
+            <etd>15:12</etd>
+            <platform>4</platform>
+          </location>
+          <location>
+            <locationName>Leeds</locationName>
+            <crs>LDS</crs>
+            <sta>17:12</sta>
+            <eta>15:12</eta>
+          </location>
+        </locations>
+      </GetServiceDetailsResult>
+    </GetServiceDetailsResponse>
+  </soap:Body>
+</soap:Envelope>

@@ -1,0 +1,16 @@
+{
+  "response": [
+    {
+      "flight_iata": "BA123",
+      "status": "cancelled",
+      "dep_time": "2025-03-03T10:00:00",
+      "dep_time_utc": "2025-03-03T10:00:00",
+      "dep_estimated": null,
+      "dep_estimated_utc": null,
+      "dep_actual": null,
+      "dep_actual_utc": null,
+      "dep_delayed": null,
+      "dep_gate": null
+    }
+  ]
+}

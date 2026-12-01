@@ -1,0 +1,820 @@
+[
+  {
+    "iata": "LHR",
+    "name": "London Heathrow Airport",
+    "aliases": [
+      "Heathrow",
+      "London Heathrow"
+    ]
+  },
+  {
+    "iata": "LGW",
+    "name": "London Gatwick Airport",
+    "aliases": [
+      "Gatwick",
+      "London Gatwick"
+    ]
+  },
+  {
+    "iata": "STN",
+    "name": "London Stansted Airport",
+    "aliases": [
+      "Stansted",
+      "London Stansted"
+    ]
+  },
+  {
+    "iata": "LTN",
+    "name": "London Luton Airport",
+    "aliases": [
+      "Luton",
+      "London Luton"
+    ]
+  },
+  {
+    "iata": "LCY",
+    "name": "London City Airport",
+    "aliases": [
+      "London City"
+    ]
+  },
+  {
+    "iata": "SEN",
+    "name": "London Southend Airport",
+    "aliases": [
+      "Southend",
+      "London Southend"
+    ]
+  },
+  {
+    "iata": "MAN",
+    "name": "Manchester Airport",
+    "aliases": [
+      "Manchester"
+    ]
+  },
+  {
+    "iata": "BHX",
+    "name": "Birmingham Airport",
+    "aliases": [
+      "Birmingham"
+    ]
+  },
+  {
+    "iata": "EDI",
+    "name": "Edinburgh Airport",
+    "aliases": [
+      "Edinburgh"
+    ]
+  },
+  {
+    "iata": "GLA",
+    "name": "Glasgow Airport",
+    "aliases": [
+      "Glasgow"
+    ]
+  },
+  {
+    "iata": "ABZ",
+    "name": "Aberdeen Airport",
+    "aliases": [
+      "Aberdeen"
+    ]
+  },
+  {
+    "iata": "BFS",
+    "name": "Belfast International Airport",
+    "aliases": [
+      "Belfast International"
+    ]
+  },
+  {
+    "iata": "BHD",
+    "name": "Belfast City Airport",
+    "aliases": [
+      "Belfast City",
+      "George Best Belfast City"
+    ]
+  },
+  {
+    "iata": "DUB",
+    "name": "Dublin Airport",
+    "aliases": [
+      "Dublin"
+    ]
+  },
+  {
+    "iata": "ORK",
+    "name": "Cork Airport",
+    "aliases": [
+      "Cork"
+    ]
+  },
+  {
+    "iata": "SNN",
+    "name": "Shannon Airport",
+    "aliases": [
+      "Shannon"
+    ]
+  },
+  {
+    "iata": "CDG",
+    "name": "Paris Charles de Gaulle Airport",
+    "aliases": [
+      "Paris Charles de Gaulle",
+      "Charles de Gaulle",
+      "Roissy"
+    ]
+  },
+  {
+    "iata": "ORY",
+    "name": "Paris Orly Airport",
+    "aliases": [
+      "Paris Orly",
+      "Orly"
+    ]
+  },
+  {
+    "iata": "AMS",
+    "name": "Amsterdam Schiphol Airport",
+    "aliases": [
+      "Amsterdam",
+      "Schiphol"
+    ]
+  },
+  {
+    "iata": "BRU",
+    "name": "Brussels Airport",
+    "aliases": [
+      "Brussels"
+    ]
+  },
+  {
+    "iata": "FRA",
+    "name": "Frankfurt Airport",
+    "aliases": [
+      "Frankfurt"
+    ]
+  },
+  {
+    "iata": "MUC",
+    "name": "Munich Airport",
+    "aliases": [
+      "Munich"
+    ]
+  },
+  {
+    "iata": "BER",
+    "name": "Berlin Brandenburg Airport",
+    "aliases": [
+      "Berlin"
+    ]
+  },
+  {
+    "iata": "HAM",
+    "name": "Hamburg Airport",
+    "aliases": [
+      "Hamburg"
+    ]
+  },
+  {
+    "iata": "DUS",
+    "name": "Dusseldorf Airport",
+    "aliases": [
+      "Dusseldorf"
+    ]
+  },
+  {
+    "iata": "ZRH",
+    "name": "Zurich Airport",
+    "aliases": [
+      "Zurich"
+    ]
+  },
+  {
+    "iata": "GVA",
+    "name": "Geneva Airport",
+    "aliases": [
+      "Geneva"
+    ]
+  },
+  {
+    "iata": "BSL",
+    "name": "Basel Mulhouse Airport",
+    "aliases": [
+      "Basel"
+    ]
+  },
+  {
+    "iata": "VIE",
+    "name": "Vienna Airport",
+    "aliases": [
+      "Vienna"
+    ]
+  },
+  {
+    "iata": "MAD",
+    "name": "Madrid Barajas Airport",
+    "aliases": [
+      "Madrid"
+    ]
+  },
+  {
+    "iata": "BCN",
+    "name": "Barcelona Airport",
+    "aliases": [
+      "Barcelona"
+    ]
+  },
+  {
+    "iata": "LIS",
+    "name": "Lisbon Airport",
+    "aliases": [
+      "Lisbon"
+    ]
+  },
+  {
+    "iata": "OPO",
+    "name": "Porto Airport",
+    "aliases": [
+      "Porto"
+    ]
+  },
+  {
+    "iata": "FCO",
+    "name": "Rome Fiumicino Airport",
+    "aliases": [
+      "Rome",
+      "Fiumicino"
+    ]
+  },
+  {
+    "iata": "MXP",
+    "name": "Milan Malpensa Airport",
+    "aliases": [
+      "Milan Malpensa",
+      "Malpensa"
+    ]
+  },
+  {
+    "iata": "LIN",
+    "name": "Milan Linate Airport",
+    "aliases": [
+      "Milan Linate",
+      "Linate"
+    ]
+  },
+  {
+    "iata": "VCE",
+    "name": "Venice Marco Polo Airport",
+    "aliases": [
+      "Venice"
+    ]
+  },
+  {
+    "iata": "ATH",
+    "name": "Athens Airport",
+    "aliases": [
+      "Athens"
+    ]
+  },
+  {
+    "iata": "IST",
+    "name": "Istanbul Airport",
+    "aliases": [
+      "Istanbul"
+    ]
+  },
+  {
+    "iata": "CPH",
+    "name": "Copenhagen Airport",
+    "aliases": [
+      "Copenhagen"
+    ]
+  },
+  {
+    "iata": "ARN",
+    "name": "Stockholm Arlanda Airport",
+    "aliases": [
+      "Stockholm",
+      "Stockholm Arlanda"
+    ]
+  },
+  {
+    "iata": "OSL",
+    "name": "Oslo Gardermoen Airport",
+    "aliases": [
+      "Oslo"
+    ]
+  },
+  {
+    "iata": "HEL",
+    "name": "Helsinki Airport",
+    "aliases": [
+      "Helsinki"
+    ]
+  },
+  {
+    "iata": "KEF",
+    "name": "Reykjavik Keflavik Airport",
+    "aliases": [
+      "Reykjavik",
+      "Keflavik"
+    ]
+  },
+  {
+    "iata": "JFK",
+    "name": "New York John F Kennedy Airport",
+    "aliases": [
+      "New York JFK",
+      "Kennedy"
+    ]
+  },
+  {
+    "iata": "EWR",
+    "name": "Newark Liberty Airport",
+    "aliases": [
+      "Newark"
+    ]
+  },
+  {
+    "iata": "LGA",
+    "name": "New York LaGuardia Airport",
+    "aliases": [
+      "LaGuardia"
+    ]
+  },
+  {
+    "iata": "BOS",
+    "name": "Boston Logan Airport",
+    "aliases": [
+      "Boston"
+    ]
+  },
+  {
+    "iata": "IAD",
+    "name": "Washington Dulles Airport",
+    "aliases": [
+      "Washington Dulles",
+      "Dulles"
+    ]
+  },
+  {
+    "iata": "DCA",
+    "name": "Washington Reagan Airport",
+    "aliases": [
+      "Washington Reagan",
+      "Reagan National"
+    ]
+  },
+  {
+    "iata": "ATL",
+    "name": "Atlanta Airport",
+    "aliases": [
+      "Atlanta"
+    ]
+  },
+  {
+    "iata": "ORD",
+    "name": "Chicago O'Hare Airport",
+    "aliases": [
+      "Chicago",
+      "Chicago O'Hare",
+      "O'Hare"
+    ]
+  },
+  {
+    "iata": "MDW",
+    "name": "Chicago Midway Airport",
+    "aliases": [
+      "Chicago Midway",
+      "Midway"
+    ]
+  },
+  {
+    "iata": "DFW",
+    "name": "Dallas Fort Worth Airport",
+    "aliases": [
+      "Dallas",
+      "Dallas Fort Worth"
+    ]
+  },
+  {
+    "iata": "IAH",
+    "name": "Houston Intercontinental Airport",
+    "aliases": [
+      "Houston"
+    ]
+  },
+  {
+    "iata": "DEN",
+    "name": "Denver Airport",
+    "aliases": [
+      "Denver"
+    ]
+  },
+  {
+    "iata": "LAX",
+    "name": "Los Angeles Airport",
+    "aliases": [
+      "Los Angeles"
+    ]
+  },
+  {
+    "iata": "SFO",
+    "name": "San Francisco Airport",
+    "aliases": [
+      "San Francisco"
+    ]
+  },
+  {
+    "iata": "SEA",
+    "name": "Seattle Tacoma Airport",
+    "aliases": [
+      "Seattle"
+    ]
+  },
+  {
+    "iata": "SAN",
+    "name": "San Diego Airport",
+    "aliases": [
+      "San Diego"
+    ]
+  },
+  {
+    "iata": "LAS",
+    "name": "Las Vegas Airport",
+    "aliases": [
+      "Las Vegas"
+    ]
+  },
+  {
+    "iata": "MIA",
+    "name": "Miami Airport",
+    "aliases": [
+      "Miami"
+    ]
+  },
+  {
+    "iata": "MCO",
+    "name": "Orlando Airport",
+    "aliases": [
+      "Orlando"
+    ]
+  },
+  {
+    "iata": "YYZ",
+    "name": "Toronto Pearson Airport",
+    "aliases": [
+      "Toronto"
+    ]
+  },
+  {
+    "iata": "YVR",
+    "name": "Vancouver Airport",
+    "aliases": [
+      "Vancouver"
+    ]
+  },
+  {
+    "iata": "YUL",
+    "name": "Montreal Trudeau Airport",
+    "aliases": [
+      "Montreal"
+    ]
+  },
+  {
+    "iata": "MEX",
+    "name": "Mexico City Airport",
+    "aliases": [
+      "Mexico City"
+    ]
+  },
+  {
+    "iata": "GRU",
+    "name": "Sao Paulo Guarulhos Airport",
+    "aliases": [
+      "Sao Paulo"
+    ]
+  },
+  {
+    "iata": "EZE",
+    "name": "Buenos Aires Ezeiza Airport",
+    "aliases": [
+      "Buenos Aires"
+    ]
+  },
+  {
+    "iata": "BOG",
+    "name": "Bogota El Dorado Airport",
+    "aliases": [
+      "Bogota"
+    ]
+  },
+  {
+    "iata": "LIM",
+    "name": "Lima Airport",
+    "aliases": [
+      "Lima"
+    ]
+  },
+  {
+    "iata": "SCL",
+    "name": "Santiago Airport",
+    "aliases": [
+      "Santiago"
+    ]
+  },
+  {
+    "iata": "JNB",
+    "name": "Johannesburg O R Tambo Airport",
+    "aliases": [
+      "Johannesburg"
+    ]
+  },
+  {
+    "iata": "CPT",
+    "name": "Cape Town Airport",
+    "aliases": [
+      "Cape Town"
+    ]
+  },
+  {
+    "iata": "CAI",
+    "name": "Cairo Airport",
+    "aliases": [
+      "Cairo"
+    ]
+  },
+  {
+    "iata": "NBO",
+    "name": "Nairobi Airport",
+    "aliases": [
+      "Nairobi"
+    ]
+  },
+  {
+    "iata": "CMN",
+    "name": "Casablanca Airport",
+    "aliases": [
+      "Casablanca"
+    ]
+  },
+  {
+    "iata": "DXB",
+    "name": "Dubai Airport",
+    "aliases": [
+      "Dubai"
+    ]
+  },
+  {
+    "iata": "AUH",
+    "name": "Abu Dhabi Airport",
+    "aliases": [
+      "Abu Dhabi"
+    ]
+  },
+  {
+    "iata": "DOH",
+    "name": "Doha Airport",
+    "aliases": [
+      "Doha"
+    ]
+  },
+  {
+    "iata": "RUH",
+    "name": "Riyadh Airport",
+    "aliases": [
+      "Riyadh"
+    ]
+  },
+  {
+    "iata": "JED",
+    "name": "Jeddah Airport",
+    "aliases": [
+      "Jeddah"
+    ]
+  },
+  {
+    "iata": "TLV",
+    "name": "Tel Aviv Airport",
+    "aliases": [
+      "Tel Aviv"
+    ]
+  },
+  {
+    "iata": "DEL",
+    "name": "Delhi Airport",
+    "aliases": [
+      "Delhi"
+    ]
+  },
+  {
+    "iata": "BOM",
+    "name": "Mumbai Airport",
+    "aliases": [
+      "Mumbai"
+    ]
+  },
+  {
+    "iata": "BLR",
+    "name": "Bengaluru Airport",
+    "aliases": [
+      "Bengaluru",
+      "Bangalore"
+    ]
+  },
+  {
+    "iata": "MAA",
+    "name": "Chennai Airport",
+    "aliases": [
+      "Chennai"
+    ]
+  },
+  {
+    "iata": "CCU",
+    "name": "Kolkata Airport",
+    "aliases": [
+      "Kolkata",
+      "Calcutta"
+    ]
+  },
+  {
+    "iata": "BKK",
+    "name": "Bangkok Suvarnabhumi Airport",
+    "aliases": [
+      "Bangkok"
+    ]
+  },
+  {
+    "iata": "SIN",
+    "name": "Singapore Changi Airport",
+    "aliases": [
+      "Singapore",
+      "Changi"
+    ]
+  },
+  {
+    "iata": "KUL",
+    "name": "Kuala Lumpur Airport",
+    "aliases": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "iata": "HKG",
+    "name": "Hong Kong Airport",
+    "aliases": [
+      "Hong Kong"
+    ]
+  },
+  {
+    "iata": "PEK",
+    "name": "Beijing Capital Airport",
+    "aliases": [
+      "Beijing",
+      "Beijing Capital"
+    ]
+  },
+  {
+    "iata": "PKX",
+    "name": "Beijing Daxing Airport",
+    "aliases": [
+      "Beijing Daxing",
+      "Daxing"
+    ]
+  },
+  {
+    "iata": "PVG",
+    "name": "Shanghai Pudong Airport",
+    "aliases": [
+      "Shanghai",
+      "Shanghai Pudong"
+    ]
+  },
+  {
+    "iata": "CAN",
+    "name": "Guangzhou Airport",
+    "aliases": [
+      "Guangzhou"
+    ]
+  },
+  {
+    "iata": "ICN",
+    "name": "Seoul Incheon Airport",
+    "aliases": [
+      "Seoul",
+      "Incheon"
+    ]
+  },
+  {
+    "iata": "NRT",
+    "name": "Tokyo Narita Airport",
+    "aliases": [
+      "Tokyo Narita",
+      "Narita"
+    ]
+  },
+  {
+    "iata": "HND",
+    "name": "Tokyo Haneda Airport",
+    "aliases": [
+      "Tokyo",
+      "Tokyo Haneda",
+      "Haneda"
+    ]
+  },
+  {
+    "iata": "KIX",
+    "name": "Osaka Kansai Airport",
+    "aliases": [
+      "Osaka",
+      "Kansai"
+    ]
+  },
+  {
+    "iata": "TPE",
+    "name": "Taipei Airport",
+    "aliases": [
+      "Taipei"
+    ]
+  },
+  {
+    "iata": "MNL",
+    "name": "Manila Airport",
+    "aliases": [
+      "Manila"
+    ]
+  },
+  {
+    "iata": "CGK",
+    "name": "Jakarta Airport",
+    "aliases": [
+      "Jakarta"
+    ]
+  },
+  {
+    "iata": "HAN",
+    "name": "Hanoi Airport",
+    "aliases": [
+      "Hanoi"
+    ]
+  },
+  {
+    "iata": "SGN",
+    "name": "Ho Chi Minh City Airport",
+    "aliases": [
+      "Ho Chi Minh City",
+      "Saigon"
+    ]
+  },
+  {
+    "iata": "SYD",
+    "name": "Sydney Airport",
+    "aliases": [
+      "Sydney"
+    ]
+  },
+  {
+    "iata": "MEL",
+    "name": "Melbourne Airport",
+    "aliases": [
+      "Melbourne"
+    ]
+  },
+  {
+    "iata": "BNE",
+    "name": "Brisbane Airport",
+    "aliases": [
+      "Brisbane"
+    ]
+  },
+  {
+    "iata": "PER",
+    "name": "Perth Airport",
+    "aliases": [
+      "Perth"
+    ]
+  },
+  {
+    "iata": "AKL",
+    "name": "Auckland Airport",
+    "aliases": [
+      "Auckland"
+    ]
+  },
+  {
+    "iata": "CHC",
+    "name": "Christchurch Airport",
+    "aliases": [
+      "Christchurch"
+    ]
+  },
+  {
+    "iata": "HNL",
+    "name": "Honolulu Airport",
+    "aliases": [
+      "Honolulu"
+    ]
+  }
+]

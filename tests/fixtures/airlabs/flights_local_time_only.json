@@ -1,0 +1,13 @@
+{
+  "response": [
+    {
+      "flight_iata": "BA123",
+      "status": "scheduled",
+      "dep_time": "2025-03-03T12:00:00+02:00",
+      "dep_estimated": "2025-03-03T12:25:00+02:00",
+      "dep_actual": null,
+      "dep_delayed": 25,
+      "dep_gate": "C3"
+    }
+  ]
+}

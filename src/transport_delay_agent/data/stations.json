@@ -1,0 +1,1280 @@
+[
+  {
+    "crs": "KGX",
+    "name": "London Kings Cross",
+    "aliases": [
+      "Kings Cross",
+      "London King's Cross"
+    ]
+  },
+  {
+    "crs": "EUS",
+    "name": "London Euston",
+    "aliases": [
+      "Euston"
+    ]
+  },
+  {
+    "crs": "PAD",
+    "name": "London Paddington",
+    "aliases": [
+      "Paddington"
+    ]
+  },
+  {
+    "crs": "WAT",
+    "name": "London Waterloo",
+    "aliases": [
+      "Waterloo"
+    ]
+  },
+  {
+    "crs": "LST",
+    "name": "London Liverpool Street",
+    "aliases": [
+      "Liverpool Street"
+    ]
+  },
+  {
+    "crs": "VIC",
+    "name": "London Victoria",
+    "aliases": [
+      "Victoria"
+    ]
+  },
+  {
+    "crs": "CHX",
+    "name": "London Charing Cross",
+    "aliases": [
+      "Charing Cross"
+    ]
+  },
+  {
+    "crs": "LBG",
+    "name": "London Bridge",
+    "aliases": []
+  },
+  {
+    "crs": "CST",
+    "name": "London Cannon Street",
+    "aliases": [
+      "Cannon Street"
+    ]
+  },
+  {
+    "crs": "STP",
+    "name": "London St Pancras International",
+    "aliases": [
+      "St Pancras",
+      "St Pancras International"
+    ]
+  },
+  {
+    "crs": "BFR",
+    "name": "London Blackfriars",
+    "aliases": [
+      "Blackfriars"
+    ]
+  },
+  {
+    "crs": "FST",
+    "name": "London Fenchurch Street",
+    "aliases": [
+      "Fenchurch Street"
+    ]
+  },
+  {
+    "crs": "MYB",
+    "name": "London Marylebone",
+    "aliases": [
+      "Marylebone"
+    ]
+  },
+  {
+    "crs": "WAE",
+    "name": "London Waterloo East",
+    "aliases": [
+      "Waterloo East"
+    ]
+  },
+  {
+    "crs": "CTK",
+    "name": "London City Thameslink",
+    "aliases": [
+      "City Thameslink"
+    ]
+  },
+  {
+    "crs": "VXH",
+    "name": "Vauxhall",
+    "aliases": []
+  },
+  {
+    "crs": "CLJ",
+    "name": "Clapham Junction",
+    "aliases": []
+  },
+  {
+    "crs": "ECR",
+    "name": "East Croydon",
+    "aliases": []
+  },
+  {
+    "crs": "WCY",
+    "name": "West Croydon",
+    "aliases": []
+  },
+  {
+    "crs": "GTW",
+    "name": "Gatwick Airport",
+    "aliases": [
+      "Gatwick"
+    ]
+  },
+  {
+    "crs": "SSD",
+    "name": "Stansted Airport",
+    "aliases": [
+      "Stansted"
+    ]
+  },
+  {
+    "crs": "LTN",
+    "name": "Luton Airport Parkway",
+    "aliases": []
+  },
+  {
+    "crs": "LUT",
+    "name": "Luton",
+    "aliases": []
+  },
+  {
+    "crs": "CBG",
+    "name": "Cambridge",
+    "aliases": []
+  },
+  {
+    "crs": "CMB",
+    "name": "Cambridge North",
+    "aliases": []
+  },
+  {
+    "crs": "OXF",
+    "name": "Oxford",
+    "aliases": []
+  },
+  {
+    "crs": "RDG",
+    "name": "Reading",
+    "aliases": []
+  },
+  {
+    "crs": "BRI",
+    "name": "Bristol Temple Meads",
+    "aliases": [
+      "Temple Meads"
+    ]
+  },
+  {
+    "crs": "BPW",
+    "name": "Bristol Parkway",
+    "aliases": []
+  },
+  {
+    "crs": "BTH",
+    "name": "Bath Spa",
+    "aliases": [
+      "Bath"
+    ]
+  },
+  {
+    "crs": "CDF",
+    "name": "Cardiff Central",
+    "aliases": [
+      "Cardiff"
+    ]
+  },
+  {
+    "crs": "SWA",
+    "name": "Swansea",
+    "aliases": []
+  },
+  {
+    "crs": "NWP",
+    "name": "Newport",
+    "aliases": [
+      "Newport South Wales"
+    ]
+  },
+  {
+    "crs": "BHM",
+    "name": "Birmingham New Street",
+    "aliases": [
+      "New Street"
+    ]
+  },
+  {
+    "crs": "BMO",
+    "name": "Birmingham Moor Street",
+    "aliases": [
+      "Moor Street"
+    ]
+  },
+  {
+    "crs": "BSW",
+    "name": "Birmingham Snow Hill",
+    "aliases": [
+      "Snow Hill"
+    ]
+  },
+  {
+    "crs": "BHI",
+    "name": "Birmingham International",
+    "aliases": [
+      "Birmingham Airport"
+    ]
+  },
+  {
+    "crs": "COV",
+    "name": "Coventry",
+    "aliases": []
+  },
+  {
+    "crs": "WVH",
+    "name": "Wolverhampton",
+    "aliases": []
+  },
+  {
+    "crs": "LEI",
+    "name": "Leicester",
+    "aliases": []
+  },
+  {
+    "crs": "NOT",
+    "name": "Nottingham",
+    "aliases": []
+  },
+  {
+    "crs": "DBY",
+    "name": "Derby",
+    "aliases": []
+  },
+  {
+    "crs": "SHF",
+    "name": "Sheffield",
+    "aliases": []
+  },
+  {
+    "crs": "LDS",
+    "name": "Leeds",
+    "aliases": []
+  },
+  {
+    "crs": "YRK",
+    "name": "York",
+    "aliases": []
+  },
+  {
+    "crs": "NCL",
+    "name": "Newcastle",
+    "aliases": [
+      "Newcastle upon Tyne"
+    ]
+  },
+  {
+    "crs": "DHM",
+    "name": "Durham",
+    "aliases": []
+  },
+  {
+    "crs": "DAR",
+    "name": "Darlington",
+    "aliases": []
+  },
+  {
+    "crs": "DON",
+    "name": "Doncaster",
+    "aliases": []
+  },
+  {
+    "crs": "WKF",
+    "name": "Wakefield Westgate",
+    "aliases": [
+      "Wakefield"
+    ]
+  },
+  {
+    "crs": "HUD",
+    "name": "Huddersfield",
+    "aliases": []
+  },
+  {
+    "crs": "MAN",
+    "name": "Manchester Piccadilly",
+    "aliases": [
+      "Piccadilly"
+    ]
+  },
+  {
+    "crs": "MCV",
+    "name": "Manchester Victoria",
+    "aliases": []
+  },
+  {
+    "crs": "MCO",
+    "name": "Manchester Oxford Road",
+    "aliases": [
+      "Oxford Road"
+    ]
+  },
+  {
+    "crs": "DGT",
+    "name": "Manchester Deansgate",
+    "aliases": [
+      "Deansgate"
+    ]
+  },
+  {
+    "crs": "SPT",
+    "name": "Stockport",
+    "aliases": []
+  },
+  {
+    "crs": "LIV",
+    "name": "Liverpool Lime Street",
+    "aliases": [
+      "Lime Street"
+    ]
+  },
+  {
+    "crs": "LVC",
+    "name": "Liverpool Central",
+    "aliases": []
+  },
+  {
+    "crs": "MRF",
+    "name": "Liverpool Moorfields",
+    "aliases": [
+      "Moorfields"
+    ]
+  },
+  {
+    "crs": "PRE",
+    "name": "Preston",
+    "aliases": []
+  },
+  {
+    "crs": "LAN",
+    "name": "Lancaster",
+    "aliases": []
+  },
+  {
+    "crs": "CAR",
+    "name": "Carlisle",
+    "aliases": []
+  },
+  {
+    "crs": "OXN",
+    "name": "Oxenholme Lake District",
+    "aliases": [
+      "Oxenholme"
+    ]
+  },
+  {
+    "crs": "PNR",
+    "name": "Penrith North Lakes",
+    "aliases": [
+      "Penrith"
+    ]
+  },
+  {
+    "crs": "GLC",
+    "name": "Glasgow Central",
+    "aliases": []
+  },
+  {
+    "crs": "GLQ",
+    "name": "Glasgow Queen Street",
+    "aliases": [
+      "Queen Street"
+    ]
+  },
+  {
+    "crs": "EDB",
+    "name": "Edinburgh Waverley",
+    "aliases": [
+      "Edinburgh",
+      "Waverley",
+      "Edimbourg"
+    ]
+  },
+  {
+    "crs": "HYM",
+    "name": "Edinburgh Haymarket",
+    "aliases": [
+      "Haymarket"
+    ]
+  },
+  {
+    "crs": "ABD",
+    "name": "Aberdeen",
+    "aliases": []
+  },
+  {
+    "crs": "DEE",
+    "name": "Dundee",
+    "aliases": []
+  },
+  {
+    "crs": "INV",
+    "name": "Inverness",
+    "aliases": []
+  },
+  {
+    "crs": "PTH",
+    "name": "Perth",
+    "aliases": []
+  },
+  {
+    "crs": "STG",
+    "name": "Stirling",
+    "aliases": []
+  },
+  {
+    "crs": "FKH",
+    "name": "Falkirk High",
+    "aliases": [
+      "Falkirk"
+    ]
+  },
+  {
+    "crs": "AYR",
+    "name": "Ayr",
+    "aliases": []
+  },
+  {
+    "crs": "KMK",
+    "name": "Kilmarnock",
+    "aliases": []
+  },
+  {
+    "crs": "MTH",
+    "name": "Motherwell",
+    "aliases": []
+  },
+  {
+    "crs": "PYG",
+    "name": "Paisley Gilmour Street",
+    "aliases": [
+      "Paisley"
+    ]
+  },
+  {
+    "crs": "FTW",
+    "name": "Fort William",
+    "aliases": []
+  },
+  {
+    "crs": "GLF",
+    "name": "Glenfinnan",
+    "aliases": []
+  },
+  {
+    "crs": "MLG",
+    "name": "Mallaig",
+    "aliases": []
+  },
+  {
+    "crs": "OBN",
+    "name": "Oban",
+    "aliases": []
+  },
+  {
+    "crs": "AVM",
+    "name": "Aviemore",
+    "aliases": []
+  },
+  {
+    "crs": "KIN",
+    "name": "Kingussie",
+    "aliases": []
+  },
+  {
+    "crs": "THS",
+    "name": "Thurso",
+    "aliases": []
+  },
+  {
+    "crs": "WCK",
+    "name": "Wick",
+    "aliases": []
+  },
+  {
+    "crs": "KYL",
+    "name": "Kyle of Lochalsh",
+    "aliases": []
+  },
+  {
+    "crs": "STR",
+    "name": "Stranraer",
+    "aliases": []
+  },
+  {
+    "crs": "DMF",
+    "name": "Dumfries",
+    "aliases": []
+  },
+  {
+    "crs": "BWK",
+    "name": "Berwick-upon-Tweed",
+    "aliases": [
+      "Berwick upon Tweed",
+      "Berwick"
+    ]
+  },
+  {
+    "crs": "ALM",
+    "name": "Alnmouth",
+    "aliases": [
+      "Alnmouth for Alnwick"
+    ]
+  },
+  {
+    "crs": "MPT",
+    "name": "Morpeth",
+    "aliases": []
+  },
+  {
+    "crs": "SUN",
+    "name": "Sunderland",
+    "aliases": []
+  },
+  {
+    "crs": "MBR",
+    "name": "Middlesbrough",
+    "aliases": []
+  },
+  {
+    "crs": "SCA",
+    "name": "Scarborough",
+    "aliases": []
+  },
+  {
+    "crs": "HGT",
+    "name": "Harrogate",
+    "aliases": []
+  },
+  {
+    "crs": "HUL",
+    "name": "Hull",
+    "aliases": [
+      "Hull Paragon"
+    ]
+  },
+  {
+    "crs": "SBY",
+    "name": "Selby",
+    "aliases": []
+  },
+  {
+    "crs": "GMB",
+    "name": "Grimsby Town",
+    "aliases": [
+      "Grimsby"
+    ]
+  },
+  {
+    "crs": "LCN",
+    "name": "Lincoln",
+    "aliases": []
+  },
+  {
+    "crs": "PBO",
+    "name": "Peterborough",
+    "aliases": []
+  },
+  {
+    "crs": "ELY",
+    "name": "Ely",
+    "aliases": []
+  },
+  {
+    "crs": "NRW",
+    "name": "Norwich",
+    "aliases": []
+  },
+  {
+    "crs": "IPS",
+    "name": "Ipswich",
+    "aliases": []
+  },
+  {
+    "crs": "COL",
+    "name": "Colchester",
+    "aliases": []
+  },
+  {
+    "crs": "CHM",
+    "name": "Chelmsford",
+    "aliases": []
+  },
+  {
+    "crs": "SOV",
+    "name": "Southend Victoria",
+    "aliases": []
+  },
+  {
+    "crs": "SOC",
+    "name": "Southend Central",
+    "aliases": []
+  },
+  {
+    "crs": "SVG",
+    "name": "Stevenage",
+    "aliases": []
+  },
+  {
+    "crs": "WFJ",
+    "name": "Watford Junction",
+    "aliases": [
+      "Watford"
+    ]
+  },
+  {
+    "crs": "MKC",
+    "name": "Milton Keynes Central",
+    "aliases": [
+      "Milton Keynes"
+    ]
+  },
+  {
+    "crs": "NMP",
+    "name": "Northampton",
+    "aliases": []
+  },
+  {
+    "crs": "RUG",
+    "name": "Rugby",
+    "aliases": []
+  },
+  {
+    "crs": "NUN",
+    "name": "Nuneaton",
+    "aliases": []
+  },
+  {
+    "crs": "CRE",
+    "name": "Crewe",
+    "aliases": []
+  },
+  {
+    "crs": "CTR",
+    "name": "Chester",
+    "aliases": []
+  },
+  {
+    "crs": "SHR",
+    "name": "Shrewsbury",
+    "aliases": []
+  },
+  {
+    "crs": "HFD",
+    "name": "Hereford",
+    "aliases": []
+  },
+  {
+    "crs": "WOF",
+    "name": "Worcester Foregate Street",
+    "aliases": [
+      "Worcester"
+    ]
+  },
+  {
+    "crs": "GCR",
+    "name": "Gloucester",
+    "aliases": []
+  },
+  {
+    "crs": "CNM",
+    "name": "Cheltenham Spa",
+    "aliases": [
+      "Cheltenham"
+    ]
+  },
+  {
+    "crs": "SWI",
+    "name": "Swindon",
+    "aliases": []
+  },
+  {
+    "crs": "SAL",
+    "name": "Salisbury",
+    "aliases": []
+  },
+  {
+    "crs": "SOU",
+    "name": "Southampton Central",
+    "aliases": [
+      "Southampton"
+    ]
+  },
+  {
+    "crs": "BMH",
+    "name": "Bournemouth",
+    "aliases": []
+  },
+  {
+    "crs": "POO",
+    "name": "Poole",
+    "aliases": []
+  },
+  {
+    "crs": "PMH",
+    "name": "Portsmouth Harbour",
+    "aliases": []
+  },
+  {
+    "crs": "PMS",
+    "name": "Portsmouth & Southsea",
+    "aliases": [
+      "Portsmouth and Southsea"
+    ]
+  },
+  {
+    "crs": "BTN",
+    "name": "Brighton",
+    "aliases": []
+  },
+  {
+    "crs": "HOV",
+    "name": "Hove",
+    "aliases": []
+  },
+  {
+    "crs": "WOR",
+    "name": "Worthing",
+    "aliases": []
+  },
+  {
+    "crs": "CCH",
+    "name": "Chichester",
+    "aliases": []
+  },
+  {
+    "crs": "GLD",
+    "name": "Guildford",
+    "aliases": []
+  },
+  {
+    "crs": "WOK",
+    "name": "Woking",
+    "aliases": []
+  },
+  {
+    "crs": "BSK",
+    "name": "Basingstoke",
+    "aliases": []
+  },
+  {
+    "crs": "WCH",
+    "name": "Winchester",
+    "aliases": []
+  },
+  {
+    "crs": "BAN",
+    "name": "Banbury",
+    "aliases": []
+  },
+  {
+    "crs": "LMS",
+    "name": "Leamington Spa",
+    "aliases": []
+  },
+  {
+    "crs": "WRW",
+    "name": "Warwick",
+    "aliases": []
+  },
+  {
+    "crs": "SAV",
+    "name": "Stratford-upon-Avon",
+    "aliases": [
+      "Stratford upon Avon"
+    ]
+  },
+  {
+    "crs": "STA",
+    "name": "Stafford",
+    "aliases": []
+  },
+  {
+    "crs": "SOT",
+    "name": "Stoke-on-Trent",
+    "aliases": [
+      "Stoke on Trent",
+      "Stoke"
+    ]
+  },
+  {
+    "crs": "MAC",
+    "name": "Macclesfield",
+    "aliases": []
+  },
+  {
+    "crs": "WML",
+    "name": "Wilmslow",
+    "aliases": []
+  },
+  {
+    "crs": "ALT",
+    "name": "Altrincham",
+    "aliases": []
+  },
+  {
+    "crs": "WBQ",
+    "name": "Warrington Bank Quay",
+    "aliases": []
+  },
+  {
+    "crs": "WAC",
+    "name": "Warrington Central",
+    "aliases": []
+  },
+  {
+    "crs": "WGN",
+    "name": "Wigan North Western",
+    "aliases": []
+  },
+  {
+    "crs": "WGW",
+    "name": "Wigan Wallgate",
+    "aliases": []
+  },
+  {
+    "crs": "BON",
+    "name": "Bolton",
+    "aliases": []
+  },
+  {
+    "crs": "BBN",
+    "name": "Blackburn",
+    "aliases": []
+  },
+  {
+    "crs": "BPN",
+    "name": "Blackpool North",
+    "aliases": [
+      "Blackpool"
+    ]
+  },
+  {
+    "crs": "SOP",
+    "name": "Southport",
+    "aliases": []
+  },
+  {
+    "crs": "BIF",
+    "name": "Barrow-in-Furness",
+    "aliases": [
+      "Barrow in Furness",
+      "Barrow"
+    ]
+  },
+  {
+    "crs": "WDM",
+    "name": "Windermere",
+    "aliases": []
+  },
+  {
+    "crs": "KEN",
+    "name": "Kendal",
+    "aliases": []
+  },
+  {
+    "crs": "HEX",
+    "name": "Hexham",
+    "aliases": []
+  },
+  {
+    "crs": "SKI",
+    "name": "Skipton",
+    "aliases": []
+  },
+  {
+    "crs": "KEI",
+    "name": "Keighley",
+    "aliases": []
+  },
+  {
+    "crs": "ILK",
+    "name": "Ilkley",
+    "aliases": []
+  },
+  {
+    "crs": "BDI",
+    "name": "Bradford Interchange",
+    "aliases": []
+  },
+  {
+    "crs": "BDF",
+    "name": "Bradford Forster Square",
+    "aliases": []
+  },
+  {
+    "crs": "HFX",
+    "name": "Halifax",
+    "aliases": []
+  },
+  {
+    "crs": "DEW",
+    "name": "Dewsbury",
+    "aliases": []
+  },
+  {
+    "crs": "BNY",
+    "name": "Barnsley",
+    "aliases": []
+  },
+  {
+    "crs": "RMC",
+    "name": "Rotherham Central",
+    "aliases": [
+      "Rotherham"
+    ]
+  },
+  {
+    "crs": "CHF",
+    "name": "Chesterfield",
+    "aliases": []
+  },
+  {
+    "crs": "NNG",
+    "name": "Newark North Gate",
+    "aliases": [
+      "Newark"
+    ]
+  },
+  {
+    "crs": "GRA",
+    "name": "Grantham",
+    "aliases": []
+  },
+  {
+    "crs": "LBO",
+    "name": "Loughborough",
+    "aliases": []
+  },
+  {
+    "crs": "KET",
+    "name": "Kettering",
+    "aliases": []
+  },
+  {
+    "crs": "BDM",
+    "name": "Bedford",
+    "aliases": []
+  },
+  {
+    "crs": "SAC",
+    "name": "St Albans City",
+    "aliases": [
+      "St Albans"
+    ]
+  },
+  {
+    "crs": "HAT",
+    "name": "Hatfield",
+    "aliases": []
+  },
+  {
+    "crs": "WGC",
+    "name": "Welwyn Garden City",
+    "aliases": []
+  },
+  {
+    "crs": "BSS",
+    "name": "Bishop's Stortford",
+    "aliases": [
+      "Bishops Stortford"
+    ]
+  },
+  {
+    "crs": "HWN",
+    "name": "Harlow Town",
+    "aliases": [
+      "Harlow"
+    ]
+  },
+  {
+    "crs": "DVP",
+    "name": "Dover Priory",
+    "aliases": [
+      "Dover"
+    ]
+  },
+  {
+    "crs": "CBW",
+    "name": "Canterbury West",
+    "aliases": []
+  },
+  {
+    "crs": "CTE",
+    "name": "Canterbury East",
+    "aliases": []
+  },
+  {
+    "crs": "AFK",
+    "name": "Ashford International",
+    "aliases": [
+      "Ashford"
+    ]
+  },
+  {
+    "crs": "FKC",
+    "name": "Folkestone Central",
+    "aliases": [
+      "Folkestone"
+    ]
+  },
+  {
+    "crs": "HGS",
+    "name": "Hastings",
+    "aliases": []
+  },
+  {
+    "crs": "EBN",
+    "name": "Eastbourne",
+    "aliases": []
+  },
+  {
+    "crs": "LWS",
+    "name": "Lewes",
+    "aliases": []
+  },
+  {
+    "crs": "HHE",
+    "name": "Haywards Heath",
+    "aliases": []
+  },
+  {
+    "crs": "TBD",
+    "name": "Three Bridges",
+    "aliases": []
+  },
+  {
+    "crs": "RDH",
+    "name": "Redhill",
+    "aliases": []
+  },
+  {
+    "crs": "EPS",
+    "name": "Epsom",
+    "aliases": []
+  },
+  {
+    "crs": "KNG",
+    "name": "Kingston",
+    "aliases": []
+  },
+  {
+    "crs": "RMD",
+    "name": "Richmond",
+    "aliases": []
+  },
+  {
+    "crs": "TWI",
+    "name": "Twickenham",
+    "aliases": []
+  },
+  {
+    "crs": "SNS",
+    "name": "Staines",
+    "aliases": []
+  },
+  {
+    "crs": "WNR",
+    "name": "Windsor & Eton Riverside",
+    "aliases": [
+      "Windsor"
+    ]
+  },
+  {
+    "crs": "SLO",
+    "name": "Slough",
+    "aliases": []
+  },
+  {
+    "crs": "MAI",
+    "name": "Maidenhead",
+    "aliases": []
+  },
+  {
+    "crs": "HWY",
+    "name": "High Wycombe",
+    "aliases": []
+  },
+  {
+    "crs": "AYS",
+    "name": "Aylesbury",
+    "aliases": []
+  },
+  {
+    "crs": "BIT",
+    "name": "Bicester Village",
+    "aliases": [
+      "Bicester"
+    ]
+  },
+  {
+    "crs": "DID",
+    "name": "Didcot Parkway",
+    "aliases": [
+      "Didcot"
+    ]
+  },
+  {
+    "crs": "NWB",
+    "name": "Newbury",
+    "aliases": []
+  },
+  {
+    "crs": "WSB",
+    "name": "Westbury",
+    "aliases": []
+  },
+  {
+    "crs": "TAU",
+    "name": "Taunton",
+    "aliases": []
+  },
+  {
+    "crs": "EXD",
+    "name": "Exeter St Davids",
+    "aliases": [
+      "Exeter"
+    ]
+  },
+  {
+    "crs": "EXC",
+    "name": "Exeter Central",
+    "aliases": []
+  },
+  {
+    "crs": "NTA",
+    "name": "Newton Abbot",
+    "aliases": []
+  },
+  {
+    "crs": "PLY",
+    "name": "Plymouth",
+    "aliases": []
+  },
+  {
+    "crs": "TRU",
+    "name": "Truro",
+    "aliases": []
+  },
+  {
+    "crs": "PNZ",
+    "name": "Penzance",
+    "aliases": []
+  },
+  {
+    "crs": "BOD",
+    "name": "Bodmin Parkway",
+    "aliases": [
+      "Bodmin"
+    ]
+  },
+  {
+    "crs": "BNP",
+    "name": "Barnstaple",
+    "aliases": []
+  },
+  {
+    "crs": "WSM",
+    "name": "Weston-super-Mare",
+    "aliases": [
+      "Weston super Mare"
+    ]
+  },
+  {
+    "crs": "CPW",
+    "name": "Chepstow",
+    "aliases": []
+  },
+  {
+    "crs": "AGV",
+    "name": "Abergavenny",
+    "aliases": []
+  },
+  {
+    "crs": "CWB",
+    "name": "Cwmbran",
+    "aliases": []
+  },
+  {
+    "crs": "LLE",
+    "name": "Llanelli",
+    "aliases": []
+  },
+  {
+    "crs": "CMN",
+    "name": "Carmarthen",
+    "aliases": []
+  },
+  {
+    "crs": "HVF",
+    "name": "Haverfordwest",
+    "aliases": []
+  },
+  {
+    "crs": "MFH",
+    "name": "Milford Haven",
+    "aliases": []
+  },
+  {
+    "crs": "AYW",
+    "name": "Aberystwyth",
+    "aliases": []
+  },
+  {
+    "crs": "MCN",
+    "name": "Machynlleth",
+    "aliases": []
+  },
+  {
+    "crs": "PWL",
+    "name": "Pwllheli",
+    "aliases": []
+  },
+  {
+    "crs": "LLD",
+    "name": "Llandudno",
+    "aliases": []
+  },
+  {
+    "crs": "BNG",
+    "name": "Bangor",
+    "aliases": [
+      "Bangor Gwynedd"
+    ]
+  },
+  {
+    "crs": "HHD",
+    "name": "Holyhead",
+    "aliases": []
+  },
+  {
+    "crs": "RHL",
+    "name": "Rhyl",
+    "aliases": []
+  },
+  {
+    "crs": "WRX",
+    "name": "Wrexham General",
+    "aliases": [
+      "Wrexham"
+    ]
+  }
+]

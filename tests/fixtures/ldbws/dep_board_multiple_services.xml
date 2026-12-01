@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <soap:Body>
+    <GetDepBoardWithDetailsResponse xmlns="http://thalesgroup.com/RTTI/2015-05-14/ldb/">
+      <GetStationBoardResult xmlns="http://thalesgroup.com/RTTI/2015-05-14/ldb/types">
+        <generatedAt>2025-03-03T14:55:00.0000000+00:00</generatedAt>
+        <locationName>London Kings Cross</locationName>
+        <crs>KGX</crs>
+        <platformAvailable>true</platformAvailable>
+        <trainServices>
+          <service>
+            <serviceID>gn-1500-cbg</serviceID>
+            <std>15:00</std>
+            <etd>On time</etd>
+            <platform>8</platform>
+            <operator>Great Northern</operator>
+            <operatorCode>GN</operatorCode>
+            <origin>
+              <location>
+                <locationName>London Kings Cross</locationName>
+                <crs>KGX</crs>
+              </location>
+            </origin>
+            <destination>
+              <location>
+                <locationName>Cambridge</locationName>
+                <crs>CBG</crs>
+              </location>
+            </destination>
+          </service>
+          <service>
+            <serviceID>ht-1500-lds</serviceID>
+            <std>15:00</std>
+            <etd>On time</etd>
+            <platform>6</platform>
+            <operator>Hull Trains</operator>
+            <operatorCode>HT</operatorCode>
+            <origin>
+              <location>
+                <locationName>London Kings Cross</locationName>
+                <crs>KGX</crs>
+              </location>
+            </origin>
+            <destination>
+              <location>
+                <locationName>Leeds</locationName>
+                <crs>LDS</crs>
+              </location>
+            </destination>
+          </service>
+          <service>
+            <serviceID>gr-1500-lds</serviceID>
+            <std>15:00</std>
+            <etd>On time</etd>
+            <platform>4</platform>
+            <operator>London North Eastern Railway</operator>
+            <operatorCode>GR</operatorCode>
+            <origin>
+              <location>
+                <locationName>London Kings Cross</locationName>
+                <crs>KGX</crs>
+              </location>
+            </origin>
+            <destination>
+              <location>
+                <locationName>Leeds</locationName>
+                <crs>LDS</crs>
+              </location>
+            </destination>
+          </service>
+          <service>
+            <serviceID>gr-1500-ncl</serviceID>
+            <std>15:00</std>
+            <etd>On time</etd>
+            <platform>1</platform>
+            <operator>London North Eastern Railway</operator>
+            <operatorCode>GR</operatorCode>
+            <origin>
+              <location>
+                <locationName>London Kings Cross</locationName>
+                <crs>KGX</crs>
+              </location>
+            </origin>
+            <destination>
+              <location>
+                <locationName>Newcastle</locationName>
+                <crs>NCL</crs>
+              </location>
+            </destination>
+          </service>
+          <service>
+            <serviceID>gr-1530-lds</serviceID>
+            <std>15:30</std>
+            <etd>On time</etd>
+            <platform>9</platform>
+            <operator>London North Eastern Railway</operator>
+            <operatorCode>GR</operatorCode>
+            <origin>
+              <location>
+                <locationName>London Kings Cross</locationName>
+                <crs>KGX</crs>
+              </location>
+            </origin>
+            <destination>
+              <location>
+                <locationName>Leeds</locationName>
+                <crs>LDS</crs>
+              </location>
+            </destination>
+          </service>
+          <service>
+            <serviceID>gr-1500-pbo-lds</serviceID>
+            <std>15:00</std>
+            <etd>On time</etd>
+            <platform>2</platform>
+            <operator>London North Eastern Railway</operator>
+            <operatorCode>GR</operatorCode>
+            <origin>
+              <location>
+                <locationName>Peterborough</locationName>
+                <crs>PBO</crs>
+              </location>
+            </origin>
+            <destination>
+              <location>
+                <locationName>Leeds</locationName>
+                <crs>LDS</crs>
+              </location>
+            </destination>
+          </service>
+        </trainServices>
+      </GetStationBoardResult>
+    </GetDepBoardWithDetailsResponse>
+  </soap:Body>
+</soap:Envelope>

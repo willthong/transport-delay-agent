@@ -1,0 +1,92 @@
+interactions:
+- request:
+    body: grant_type=refresh_token&client_id=test-client-id.apps.googleusercontent.com&client_secret=test-client-secret&refresh_token=test-refresh-token
+    headers:
+      accept:
+      - '*/*'
+      content-type:
+      - application/x-www-form-urlencoded
+    method: POST
+    uri: https://oauth2.googleapis.com/token
+  response:
+    body:
+      string: |-
+        {
+          "access_token": "ya29.test-access-token",
+          "expires_in": 3599,
+          "scope": "https://www.googleapis.com/auth/calendar.readonly",
+          "token_type": "Bearer"
+        }
+    headers:
+      content-type:
+      - application/json; charset=utf-8
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      accept:
+      - '*/*'
+    method: GET
+    uri: https://www.googleapis.com/calendar/v3/calendars/primary/events?timeMin=2025-03-03T08%3A00%3A00%2B00%3A00&timeMax=2025-04-02T08%3A00%3A00%2B00%3A00&singleEvents=true&orderBy=startTime
+  response:
+    body:
+      string: |-
+        {
+          "kind": "calendar#events",
+          "etag": "\"p32testetag\"",
+          "summary": "Transport",
+          "updated": "2025-03-03T07:00:00.000Z",
+          "timeZone": "Europe/London",
+          "accessRole": "reader",
+          "defaultReminders": [],
+          "nextSyncToken": "CPDtestnextsynctoken",
+          "items": [
+            {
+              "kind": "calendar#event",
+              "etag": "\"evt-rail-001-etag\"",
+              "id": "evt-rail-001",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=evt-rail-001",
+              "created": "2025-02-20T10:00:00.000Z",
+              "updated": "2025-03-01T12:34:56.789Z",
+              "summary": "Train to Cambridge",
+              "description": "Kings Cross to Cambridge North",
+              "location": "London Kings Cross",
+              "creator": {"email": "user@example.com"},
+              "organizer": {"email": "user@example.com", "displayName": "Transport", "self": true},
+              "start": {"dateTime": "2025-03-10T09:15:00+01:00", "timeZone": "Europe/London"},
+              "end": {"dateTime": "2025-03-10T11:05:00+01:00", "timeZone": "Europe/London"},
+              "iCalUID": "evt-rail-001@google.com",
+              "sequence": 0,
+              "reminders": {"useDefault": true},
+              "eventType": "default"
+            },
+            {
+              "kind": "calendar#event",
+              "etag": "\"evt-allday-002-etag\"",
+              "id": "evt-allday-002",
+              "status": "confirmed",
+              "htmlLink": "https://www.google.com/calendar/event?eid=evt-allday-002",
+              "created": "2025-02-21T09:00:00.000Z",
+              "updated": "2025-03-02T09:00:00.000Z",
+              "summary": "Day out in York",
+              "location": "York",
+              "creator": {"email": "user@example.com"},
+              "organizer": {"email": "user@example.com", "displayName": "Transport", "self": true},
+              "start": {"date": "2025-03-12"},
+              "end": {"date": "2025-03-13"},
+              "iCalUID": "evt-allday-002@google.com",
+              "sequence": 0,
+              "eventType": "default"
+            }
+          ]
+        }
+    headers:
+      content-type:
+      - application/json; charset=utf-8
+    status:
+      code: 200
+      message: OK
+version: 1
