@@ -40,7 +40,6 @@ def test_main_run_dispatches_to_run_agent(
 
 # Every key without a default; clearing them makes ``load_settings`` fail for real.
 REQUIRED_ENV = (
-    "TYPESAFE_API_KEY",
     "OPENROUTER_API_KEY",
     "LDBWS_API_KEY",
     "AIRLABS_API_KEY",

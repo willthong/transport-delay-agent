@@ -82,7 +82,6 @@ def settings():
 
     return Settings(
         _env_file=None,
-        typesafe_api_key="test-typesafe-api-key",
         openrouter_api_key="test-openrouter-api-key",
         ldbws_api_key="test-ldbws-api-key",
         airlabs_api_key="test-airlabs-api-key",

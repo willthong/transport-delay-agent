@@ -18,7 +18,6 @@ from transport_delay_agent.config import (
 
 # Required by the contract: the only keys with no default.
 REQUIRED_ENV = {
-    "TYPESAFE_API_KEY": "test-typesafe-api-key",
     "OPENROUTER_API_KEY": "test-openrouter-api-key",
     "LDBWS_API_KEY": "test-ldbws-api-key",
     "AIRLABS_API_KEY": "test-airlabs-api-key",
@@ -82,7 +81,6 @@ def test_load_settings_reads_required_values_from_env(
     settings = load_settings(env_file=None)
 
     assert isinstance(settings, Settings)
-    assert settings.typesafe_api_key.get_secret_value() == REQUIRED_ENV["TYPESAFE_API_KEY"]
     assert settings.openrouter_api_key.get_secret_value() == REQUIRED_ENV["OPENROUTER_API_KEY"]
     assert settings.ldbws_api_key.get_secret_value() == REQUIRED_ENV["LDBWS_API_KEY"]
     assert settings.airlabs_api_key.get_secret_value() == REQUIRED_ENV["AIRLABS_API_KEY"]
@@ -101,7 +99,7 @@ def test_load_settings_reads_required_values_from_env(
 
 @pytest.mark.parametrize(
     "missing",
-    ["TYPESAFE_API_KEY", "AIRLABS_API_KEY", "GOOGLE_OAUTH_REFRESH_TOKEN"],
+    ["OPENROUTER_API_KEY", "AIRLABS_API_KEY", "GOOGLE_OAUTH_REFRESH_TOKEN"],
 )
 def test_missing_required_key_fails_naming_the_variable(
     monkeypatch: pytest.MonkeyPatch, missing: str
@@ -159,7 +157,6 @@ def test_defaults_apply_when_only_required_keys_are_set(
 def test_settings_fixture_is_fully_populated(settings: object) -> None:
     """The shared ``settings`` fixture builds a complete Settings without reading .env."""
     assert isinstance(settings, Settings)
-    assert settings.typesafe_api_key.get_secret_value()  # type: ignore[attr-defined]
     assert settings.openrouter_api_key.get_secret_value()  # type: ignore[attr-defined]
     assert settings.ldbws_api_key.get_secret_value()  # type: ignore[attr-defined]
     assert settings.airlabs_api_key.get_secret_value()  # type: ignore[attr-defined]

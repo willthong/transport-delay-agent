@@ -27,7 +27,8 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    typesafe_api_key: SecretStr
+    # One OpenRouter key fronts both models: Jev for classification (through OpenRouter's
+    # System One endpoint) and DeepSeek Flash for extraction (chat completions).
     openrouter_api_key: SecretStr
     ldbws_api_key: SecretStr
     airlabs_api_key: SecretStr

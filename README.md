@@ -14,7 +14,7 @@ flowchart TD
         direction TD
         ING["1. Ingest<br/>GoogleCalendarClient.fetch_events<br/>now → now + LOOKAHEAD_DAYS"]
         GRACE["2. Grace<br/>GraceMachine.observe<br/>pending → committed, force-commit"]
-        CLS["3. Classify<br/>JevClassifier, jev-latest<br/>Noul >= 0.5 means travel"]
+        CLS["3. Classify<br/>JevClassifier, jev-latest<br/>(via OpenRouter) Noul >= 0.5"]
         EXT["4. Extract<br/>DeepSeekExtractor<br/>deepseek/deepseek-v4.1-flash gives legs[]"]
         RES["5. Resolve<br/>Resolver.resolve_draft<br/>place name → CRS / IATA"]
         STORE["6. Store legs<br/>and start a poller per pollable leg"]
@@ -64,6 +64,11 @@ uv sync
 # 2. Configuration: copy and fill in every required value
 cp .env.example .env
 $EDITOR .env                     # see section 3 and docs/runbook-credentials.md
+
+# 2b. No browser on this machine? Mint the Google Calendar refresh token headlessly:
+uv run python scripts/mint_google_refresh_token.py
+#     It prints a consent URL to open anywhere; paste the redirect URL back and copy the
+#     GOOGLE_OAUTH_REFRESH_TOKEN line into .env. Details: runbook section 4.2.
 
 # 3. Run it in the foreground
 uv run transport-delay-agent run
@@ -176,8 +181,7 @@ variables in the environment are harmless.
 
 | Variable | Required | Default | What it does |
 | --- | --- | --- | --- |
-| `TYPESAFE_API_KEY` | yes | — | TypeSafe key for Jev (`jev-latest`), the travel/not-travel classifier. |
-| `OPENROUTER_API_KEY` | yes | — | OpenRouter key for DeepSeek Flash (`deepseek/deepseek-v4.1-flash`), the leg extractor. |
+| `OPENROUTER_API_KEY` | yes | — | One OpenRouter key for both models: Jev (`jev-latest`) through OpenRouter's `/api/v1/systemone`, and DeepSeek Flash (`deepseek/deepseek-v4.1-flash`) for extraction. |
 | `LDBWS_API_KEY` | yes | — | National Rail OpenLDBWS token, sent as the SOAP `AccessToken` for rail status. |
 | `AIRLABS_API_KEY` | yes | — | AirLabs key, sent as a query parameter for flight status. |
 | `GOOGLE_CALENDAR_ID` | yes | — | Calendar to watch (the `...@group.calendar.google.com` id, or `primary`). |

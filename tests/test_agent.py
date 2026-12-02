@@ -309,11 +309,11 @@ def test_run_agent_propagates_a_configuration_error_as_a_startup_failure(
     monkeypatch.setattr(Scheduler, "run_forever", lambda self: started.append("run_forever"))
 
     def failing_build(settings_arg: Settings, clock: Any = None) -> Scheduler:
-        raise ConfigurationError("missing or invalid: TYPESAFE_API_KEY")
+        raise ConfigurationError("missing or invalid: OPENROUTER_API_KEY")
 
     monkeypatch.setattr(agent, "build_agent", failing_build)
 
-    with pytest.raises(ConfigurationError, match="TYPESAFE_API_KEY"):
+    with pytest.raises(ConfigurationError, match="OPENROUTER_API_KEY"):
         agent.run_agent(tuned)
 
     assert started == [], "a failed startup never serves health or enters the tick loop"

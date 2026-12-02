@@ -1,22 +1,21 @@
 # Runbook: getting the credentials
 
-Nine variables are required; the agent refuses to start until all of them are present and valid
+Eight variables are required; the agent refuses to start until all of them are present and valid
 ([`config.py`](../src/transport_delay_agent/config.py) → `load_settings`, which raises
 `ConfigurationError: missing or invalid: ...` naming the offenders).
 
 | Variable | Service | Section |
 | --- | --- | --- |
-| `TYPESAFE_API_KEY` | TypeSafe (Jev classifier) | [1](#1-typesafe--typesafe_api_key) |
-| `OPENROUTER_API_KEY` | OpenRouter (DeepSeek Flash extractor) | [2](#2-openrouter--openrouter_api_key) |
-| `LDBWS_API_KEY` | National Rail OpenLDBWS (rail) | [3](#3-national-rail-openldbws--ldbws_api_key) |
-| `AIRLABS_API_KEY` | AirLabs (flights) | [4](#4-airlabs--airlabs_api_key) |
-| `GOOGLE_CALENDAR_ID`, `GOOGLE_OAUTH_*` | Google Calendar (ingest) | [5](#5-google-calendar--google_calendar_id-google_oauth_client_id-google_oauth_client_secret-google_oauth_refresh_token) |
-| `HA_WEBHOOK_URL` | Home Assistant (notify) | [6](#6-home-assistant-webhook--ha_webhook_url) |
+| `OPENROUTER_API_KEY` | OpenRouter — Jev classifier and DeepSeek Flash extractor | [1](#1-openrouter--openrouter_api_key) |
+| `LDBWS_API_KEY` | National Rail OpenLDBWS (rail) | [2](#2-national-rail-openldbws--ldbws_api_key) |
+| `AIRLABS_API_KEY` | AirLabs (flights) | [3](#3-airlabs--airlabs_api_key) |
+| `GOOGLE_CALENDAR_ID`, `GOOGLE_OAUTH_*` | Google Calendar (ingest) | [4](#4-google-calendar--google_calendar_id-google_oauth_client_id-google_oauth_client_secret-google_oauth_refresh_token) |
+| `HA_WEBHOOK_URL` | Home Assistant (notify) | [5](#5-home-assistant-webhook--ha_webhook_url) |
 
 Notes before you start:
 
 - Everything goes into `.env` at the repo root (`cp .env.example .env`); never commit it.
-- The agent needs **all nine** values to start, so you cannot smoke-test a half-configured install
+- The agent needs **all eight** values to start, so you cannot smoke-test a half-configured install
   end to end. The verification commands below therefore exercise each credential directly.
 - To reuse your `.env` inside shell snippets: `set -a; . ./.env; set +a`.
 - No secret is ever logged by the agent — if you see a key in a log line, that is a bug, not normal.
@@ -27,28 +26,49 @@ Notes before you start:
 
 ---
 
-## 1. TypeSafe — `TYPESAFE_API_KEY`
+## 1. OpenRouter — `OPENROUTER_API_KEY`
 
-**Where to get it.** Sign in at <https://console.typesafe.ai>, open the API keys page, create a key and
-copy it once (it is not shown again). Access to the **`jev-latest`** model is what the classifier needs;
-`jev-latest` is hard-coded as `_MODEL` in [`classifier.py`](../src/transport_delay_agent/classifier.py).
-Jev is TypeSafe's System One decision model: it answers typed `Noul` questions with calibrated
-probabilities and cannot generate text, which is why extraction is a separate provider
-([ADR-0002](./adr/0002-two-model-classifier-extractor-split.md)).
+One key, two models. **Jev** answers the `is_travel` Noul for the classifier and **DeepSeek Flash**
+extracts legs; both are reached through OpenRouter, so there is no separate TypeSafe credential.
+OpenRouter exposes TypeSafe's System One API verbatim at `https://openrouter.ai/api/v1/systemone`
+(the TypeSafe SDK appends `/v1/systemone` to its base URL) and maps bare ids like `jev-latest` into
+its `typesafe/` namespace, which is what
+[`classifier.py`](../src/transport_delay_agent/classifier.py) does via
+`OPENROUTER_SYSTEM_ONE_BASE_URL`. Extraction is a plain chat completion to
+`https://openrouter.ai/api/v1/chat/completions` on `deepseek/deepseek-v4.1-flash`
+([`extractor.py`](../src/transport_delay_agent/extractor.py)). The capability split between the two
+steps is unchanged — Jev returns typed probabilities and cannot generate text — only the credential
+is shared ([ADR-0002](./adr/0002-two-model-classifier-extractor-split.md)).
 
-**What to name it.** `TYPESAFE_API_KEY=` in `.env`. The value is a bearer-style key, used only by
-`TypeSafeClient(api_key=..., model="jev-latest")`.
+**Where to get it.** Sign in at <https://openrouter.ai>, go to **Keys**, create a key, copy it. Add credit
+or check your limits on the same account — the free allowance is small and a 402 will silently drop events.
+Both models are billed on that one key, so watch the shared balance: classifier failures drop events,
+extractor failures drop legs.
 
-**Verify.**
+**What to name it.** `OPENROUTER_API_KEY=` in `.env`. It is sent as `Authorization: Bearer ...` to both
+`/api/v1/chat/completions` and `/api/v1/systemone`.
+
+**Verify.** The first call reports the key's usage/limits, the second exercises extraction, and the third
+exercises classification through the same key.
 
 ```bash
 set -a; . ./.env; set +a
-uv run python - <<'PY'
+curl -sS https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY" | head -c 400
+curl -sS https://openrouter.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"deepseek/deepseek-v4.1-flash","messages":[{"role":"user","content":"ping"}],"max_tokens":8}' \
+  | head -c 400
+uv run python - <<'VERIFY'
 import os
 
 from typesafe_sdk import Noul, TypeSafeClient
 
-client = TypeSafeClient(api_key=os.environ["TYPESAFE_API_KEY"], model="jev-latest")
+client = TypeSafeClient(
+    api_key=os.environ["OPENROUTER_API_KEY"],
+    base_url="https://openrouter.ai/api",
+    model="jev-latest",
+)
 answer = client.system_one(
     state={"summary": "Train 09:00 London Kings Cross to Cambridge North"},
     questions={
@@ -62,62 +82,30 @@ answer = client.system_one(
     model="jev-latest",
 )
 print("noul =", answer.nouls["is_travel"].noul, "model =", answer.model)
-PY
+VERIFY
 ```
 
-Expect a `noul` close to `1.0` for that summary and `model` naming the Jev build. The agent's own check is
-`JevClassifier.classify`, which logs `classifier result event_id=... noul=... is_travel=...` and treats
+Expect a `choices[0].message.content` from the second call, and a `noul` close to `1.0` plus a `model`
+naming the Jev build from the third. The agent's own checks are
+`DeepSeekExtractor.extract` (`extractor result event_id=... model=... legs=N`) and
+`JevClassifier.classify` (`classifier result event_id=... noul=... is_travel=...`), which treats
 `noul >= 0.5` as travel (`TRAVEL_THRESHOLD`).
 
-**Common failures.**
+**The two models fail differently, so the fixes differ.**
 
-- `401`/`403` — key revoked, or pasted with surrounding whitespace/quotes. `.env` values need no quotes.
-- Model access error on the first call — the account can reach the API but not `jev-latest`; ask TypeSafe
-  for the model or update `_MODEL`.
-- Every event dropped, with `dropped event_id=... reason=classification_error` in the log — the classifier
-  raised `ClassificationError`; the cause is the SDK error logged just above it. The event is already
-  `committed`, so it will **not** be retried: fix the key, then edit the calendar event (any edit re-opens
-  it) to have it processed again.
-- Travel events scoring just under `0.5` because the summary is vague ("Trip") and the description is
-  empty — the classifier only sees `summary`, `location`, `description`, `start`, `end`. Putting the route
-  in the calendar event's location or description is the fix, not a threshold change.
-
----
-
-## 2. OpenRouter — `OPENROUTER_API_KEY`
-
-**Where to get it.** Sign in at <https://openrouter.ai>, go to **Keys**, create a key, copy it. Add credit
-or check your limits on the same account — the free allowance is small and a 402 will silently drop events.
-The extractor calls `deepseek/deepseek-v4.1-flash` with a strict JSON schema `response_format`
-([`extractor.py`](../src/transport_delay_agent/extractor.py) → `MODEL`, `_RESPONSE_FORMAT`).
-
-**What to name it.** `OPENROUTER_API_KEY=` in `.env`. It is sent as `Authorization: Bearer ...` to
-`https://openrouter.ai/api/v1/chat/completions`.
-
-**Verify.**
-
-```bash
-set -a; . ./.env; set +a
-curl -sS https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY" | head -c 400
-curl -sS https://openrouter.ai/api/v1/chat/completions \
-  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"deepseek/deepseek-v4.1-flash","messages":[{"role":"user","content":"ping"}],"max_tokens":8}' \
-  | head -c 400
-```
-
-The first call reports the key's usage/limits; the second must return a `choices[0].message.content`. For
-the real path, `DeepSeekExtractor.extract` logs `extractor result event_id=... model=... legs=N` on success.
-
-**Common failures.**
-
-- `402 Insufficient credits` — add credit. Each failed extraction is retried once, then the event is
-  dropped with `reason=extraction_error` and stays dropped until the calendar event is edited.
-- `404` / "model not found" — the slug must be exactly `deepseek/deepseek-v4.1-flash`; check the model page
-  on OpenRouter if it has been renamed.
+- `401 Missing Authentication header` / no auth credentials from `/api/v1/systemone` — the key is absent or
+  wrong. Both models share one key, so if the chat call works and this one fails, the *model id* is the
+  problem; use `jev-latest` (bare, not `typesafe/jev-latest`).
+- `404` on `/api/v1/systemone` — OpenRouter has moved the endpoint. Check <https://openrouter.ai/docs> and
+  update `OPENROUTER_SYSTEM_ONE_BASE_URL` in `classifier.py`.
+- `402 Insufficient credits` — add credit. The extractor retries once, then drops the event
+  (`reason=extraction_error`) until the calendar event is edited. The classifier relies on the TypeSafe
+  SDK's own 429/5xx retry; once that is exhausted the event is dropped until edited, too.
+- `404` / "model not found" on the chat call — the slug must be exactly `deepseek/deepseek-v4.1-flash`;
+  check the model page if it has been renamed.
 - `400` about `response_format` — the model does not support strict JSON-schema structured output. The
   extractor validates the response against `_LegsPayload`, so a non-conforming reply is a failed attempt.
-- `429` rate limit — same treatment: one retry, then dropped. Widen `CALENDAR_POLL_INTERVAL` only if this
+- `429` rate limit on extraction — one retry, then dropped. Widen `CALENDAR_POLL_INTERVAL` only if this
   repeats.
 - Legs come back with null times or no `flight_number` — an extraction quality problem, not a key problem.
   A null departure on a single-leg event is repaired from the event's own times
@@ -125,7 +113,7 @@ the real path, `DeepSeekExtractor.extract` logs `extractor result event_id=... m
 
 ---
 
-## 3. National Rail OpenLDBWS — `LDBWS_API_KEY`
+## 2. National Rail OpenLDBWS — `LDBWS_API_KEY`
 
 **Where to get it.** Register on the **Rail Data Marketplace** at <https://raildata.org.uk> and subscribe to
 the National Rail **OpenLDBWS** product ("Live Departure Boards Web Service"). Approval is manual; the
@@ -223,7 +211,7 @@ the board row for that poll. A SOAP fault with `Invalid AccessToken` means the t
 
 ---
 
-## 4. AirLabs — `AIRLABS_API_KEY`
+## 3. AirLabs — `AIRLABS_API_KEY`
 
 **Where to get it.** Sign up at <https://airlabs.co> and copy the API key from the dashboard. The **free-tier
 monthly call quota is on the dashboard**, not in the docs at design time — read your number off the
@@ -267,7 +255,7 @@ path logs `airlabs flight status http error flight_number=... status=<code>` on 
 
 ---
 
-## 5. Google Calendar — `GOOGLE_CALENDAR_ID`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN`
+## 4. Google Calendar — `GOOGLE_CALENDAR_ID`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN`
 
 The agent uses a **refresh token** grant directly against
 `https://oauth2.googleapis.com/token` with the read-only Calendar scope
@@ -276,7 +264,7 @@ The agent uses a **refresh token** grant directly against
 `singleEvents=true` and `orderBy=startTime`, so recurring events arrive expanded, and caches the access
 token in memory until `expires_in` runs out.
 
-### 5.1 Create the OAuth client
+### 4.1 Create the OAuth client
 
 1. Open <https://console.cloud.google.com>, create or pick a project.
 2. **APIs & Services → Library → Google Calendar API → Enable.** Without this the events call returns `403`.
@@ -291,80 +279,86 @@ Publishing status matters: while the consent screen is in **Testing**, Google ex
 **7 days**, so the agent will start failing weekly. Either publish the app (unverified is fine for personal
 use; you get a warning screen at consent) or expect to re-mint the refresh token weekly.
 
-### 5.2 Mint a refresh token once
+### 4.2 Mint a refresh token once, with no browser on this machine
 
-Either use the OAuth 2.0 Playground at <https://developers.google.com/oauthplayground>: open the gear icon,
-tick **Use your own OAuth credentials**, paste your client id and secret, authorise
-`https://www.googleapis.com/auth/calendar.readonly`, exchange the authorization code, and copy the
-**Refresh token**. The playground's token is bound to *your* client id — do not mix in someone else's.
+The agent only spends a refresh token; minting one is a one-time consent. Consent needs *a* browser, but
+it does not need to be a browser on the machine running the agent — the headless host never has to open a
+window. Four routes, in order of preference:
 
-Or run a one-off loopback flow (this is a throwaway script, not part of the service):
+> **What no longer works, so don't try it:** Google removed the out-of-band redirect
+> (`urn:ietf:wg:oauth:2.0:oob`) for new clients in 2022, and the limited-input/TV device flow does not
+> cover the Calendar scope. Copy/paste of the loopback redirect (or an SSH tunnel) is the supported route.
 
-```python
-# mint_refresh_token.py — run once with `uv run python mint_refresh_token.py`, then delete it.
-# Keep it outside the repo (e.g. /tmp): `ruff check .` lints every file in the tree.
-import http.server
-import json
-import secrets
-import urllib.parse
-import webbrowser
+**Route A — paste the redirect URL (works through any SSH session, no extra ports).**
 
-import httpx
+The repo ships the helper; it builds the consent URL, reads the redirect you paste back, and prints the
+token. It never writes the token to disk.
 
-CLIENT_ID = "PASTE_CLIENT_ID"
-CLIENT_SECRET = "PASTE_CLIENT_SECRET"
-SCOPE = "https://www.googleapis.com/auth/calendar.readonly"
-REDIRECT = "http://localhost:8765/"
-AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
-TOKEN_URL = "https://oauth2.googleapis.com/token"
-
-state = secrets.token_urlsafe(16)
-received: dict[str, str] = {}
-
-
-class Handler(http.server.BaseHTTPRequestHandler):
-    def do_GET(self) -> None:
-        params = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-        received.update({k: v[0] for k, v in params.items()})
-        self.send_response(200)
-        self.end_headers()
-        self.wfile.write(b"done - close this tab")
-
-
-url = (
-    AUTH_URL
-    + "?"
-    + urllib.parse.urlencode(
-        {
-            "client_id": CLIENT_ID,
-            "redirect_uri": REDIRECT,
-            "response_type": "code",
-            "scope": SCOPE,
-            "access_type": "offline",  # required, or no refresh token is issued
-            "prompt": "consent",  # forces a fresh refresh token on re-runs
-            "state": state,
-        }
-    )
-)
-print("opening:", url)
-webbrowser.open(url)
-http.server.HTTPServer(("localhost", 8765), Handler).handle_request()
-assert received.get("state") == state, "state mismatch"
-response = httpx.post(
-    TOKEN_URL,
-    data={
-        "client_id": CLIENT_ID,
-        "client_secret": CLIENT_SECRET,
-        "code": received["code"],
-        "grant_type": "authorization_code",
-        "redirect_uri": REDIRECT,
-    },
-)
-response.raise_for_status()
-print(json.dumps(response.json(), indent=2))  # copy "refresh_token"
+```bash
+set -a; . ./.env; set +a            # supplies the client id/secret from .env, if already set
+uv run python scripts/mint_google_refresh_token.py
 ```
 
-### 5.3 Get the calendar id
+1. It prints `https://accounts.google.com/o/oauth2/v2/auth?...`. Open that URL on **any** device with a
+   browser (laptop, phone) and approve the read-only Calendar scope.
+2. The browser is redirected to `http://localhost:8765/?code=...`. Nothing is listening on *that* device,
+   so the page fails to load — that is expected and harmless. Copy the **whole URL from the address bar**
+   (or just the `code=...` value) and paste it into the prompt.
+3. It prints `GOOGLE_OAUTH_REFRESH_TOKEN=...`; put that line in `.env`.
+
+Because the machine running the script never contacts `accounts.google.com` for the redirect, this works
+from a bare container, a CI runner, or a box you only reach over SSH.
+
+**Route B — SSH tunnel, so the loopback listener catches the redirect itself.**
+
+If you would rather not copy URLs, forward the redirect port and let the script wait on it:
+
+```bash
+# on your laptop
+ssh -N -L 8765:localhost:8765 you@headless-host
+
+# on the headless host
+uv run python scripts/mint_google_refresh_token.py --listen
+```
+
+Now open the printed URL *on your laptop*; the redirect to `http://localhost:8765/` is forwarded to the
+script, which prints the token. `--listen` requires a loopback `--redirect-uri` (default
+`http://localhost:8765/`) and that the port is free on the host.
+
+**Route C — OAuth 2.0 Playground, if you already have a browser session elsewhere.**
+
+Open <https://developers.google.com/oauthplayground>, use the gear icon to tick **Use your own OAuth
+credentials**, paste your client id and secret, authorise
+`https://www.googleapis.com/auth/calendar.readonly`, then **Exchange authorization code for tokens** and
+copy the **Refresh token**. This is fastest when a GUI is already in front of you; the token is still bound
+to *your* client id, so never mix in someone else's.
+
+**Route D — no helper at all, just curl.** Useful for verifying by hand: take the `code` from Route A's
+redirect URL and exchange it yourself. `redirect_uri` must match what you consented with, byte for byte.
+
+```bash
+set -a; . ./.env; set +a
+curl -sS https://oauth2.googleapis.com/token \
+  -d client_id="$GOOGLE_OAUTH_CLIENT_ID" \
+  -d client_secret="$GOOGLE_OAUTH_CLIENT_SECRET" \
+  -d code="PASTE_CODE" \
+  -d grant_type=authorization_code \
+  -d redirect_uri="http://localhost:8765/" | head -c 400
+```
+
+A successful exchange returns `access_token`, `expires_in`, `scope`, `token_type`, and `refresh_token`.
+Three things bite here:
+
+- **No `refresh_token` in the response.** Google only issues one on a *fresh* consent. Revoke the app at
+  <https://myaccount.google.com/permissions> and rerun — the flow already sends `access_type=offline` and
+  `prompt=consent`, which is exactly what a silent re-approval skips.
+- **`redirect_uri_mismatch`.** The value must match the client's authorised redirect exactly, including the
+  trailing slash. A *Desktop app* client accepts `http://localhost` on any port; a *Web application* client
+  needs `http://localhost:8765/` added explicitly under **Authorised redirect URIs**.
+- **The code is single-use and short-lived** (minutes). If the exchange fails, rerun the flow rather than
+  retrying the same code.
+
+### 4.3 Get the calendar id
 
 In Google Calendar, open the target calendar's **Settings and sharing → Integrate calendar** and copy
 **Calendar ID** (looks like `abc123@group.calendar.google.com`). The display name will not work. If the
@@ -379,7 +373,7 @@ GOOGLE_OAUTH_CLIENT_SECRET=
 GOOGLE_OAUTH_REFRESH_TOKEN=
 ```
 
-### 5.4 Verify
+### 4.4 Verify
 
 Refresh grant:
 
@@ -414,11 +408,11 @@ print(f"{len(events)} events")
 PY
 ```
 
-### 5.5 Common failures
+### 4.5 Common failures
 
 - `invalid_grant` — the classic. Causes: refresh token revoked, re-minted under a different client id, the
   consent screen is in Testing so the token expired after 7 days, or the account changed its password.
-  Re-run 5.2 and update `.env`.
+  Re-run 4.2 and update `.env`.
 - `invalid_client` / `unauthorized_client` — client id and secret are from different OAuth clients, or the
   client type is not one you can use with the loopback redirect you chose.
 - `403 PERMISSION_DENIED` on `events.list` — Calendar API not enabled on that project, or the calendar id
@@ -432,7 +426,7 @@ PY
 
 ---
 
-## 6. Home Assistant webhook — `HA_WEBHOOK_URL`
+## 5. Home Assistant webhook — `HA_WEBHOOK_URL`
 
 **Where to get it.** In Home Assistant: **Settings → Automations & scenes → Create automation → Add
 trigger → Webhook**, set a **webhook id** (e.g. `transport_delay_agent`). The URL is Home Assistant's base
@@ -484,7 +478,7 @@ set -a; . ./.env; set +a
 # 1. Every variable is present, and .env has no stray quotes
 grep -c '^[A-Z_]*=' .env
 
-# 2. Credentials authenticate (sections 1-6 above)
+# 2. Credentials authenticate (sections 1-5 above)
 
 # 3. The service starts: this also migrates and seeds the database.
 #    Ctrl-C after a few seconds; "agent starting" is an INFO line and the agent configures
@@ -510,7 +504,7 @@ for label, sql in {
 PY
 ```
 
-If `events` stays empty, ingest is the problem (section 5). If events commit but no `legs` appear, look for
+If `events` stays empty, ingest is the problem (section 4). If events commit but no `legs` appear, look for
 `dropped event_id=... reason=...` (sections 1-2). If legs exist with `pollable = 0`, the place names did not
 resolve — check `unresolved leg place event_id=... end=... name=...` and the bundled reference data in
 `src/transport_delay_agent/data/`.

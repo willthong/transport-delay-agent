@@ -20,6 +20,12 @@ TRAVEL_QUESTION = (
 )
 _MODEL = "jev-latest"
 
+# OpenRouter exposes TypeSafe's System One API verbatim at ``/api/v1/systemone`` (the SDK appends
+# ``/v1/systemone`` to the base URL), and maps bare model ids like ``jev-latest`` into its
+# ``typesafe/`` namespace. Pointing the TypeSafe SDK here means one OpenRouter key covers both the
+# classifier and the extractor.
+OPENROUTER_SYSTEM_ONE_BASE_URL = "https://openrouter.ai/api"
+
 
 class ClassificationError(RuntimeError, TypeSafeError):
     """The classifier could not obtain an answer after retries."""
@@ -41,7 +47,9 @@ class JevClassifier:
     def __init__(self, settings: Settings, client: Any | None = None) -> None:
         self._settings = settings
         self._client = client or TypeSafeClient(
-            api_key=settings.typesafe_api_key.get_secret_value(), model=_MODEL
+            api_key=settings.openrouter_api_key.get_secret_value(),
+            base_url=OPENROUTER_SYSTEM_ONE_BASE_URL,
+            model=_MODEL,
         )
 
     def classify(self, event: CalendarEvent) -> Classification:

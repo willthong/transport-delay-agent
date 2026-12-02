@@ -15,7 +15,7 @@ The transport-delay-agent watches one Google Calendar for travel, extracts each 
 
 1. **Ingest** — poll the configured Google Calendar hourly for events starting within the next 30 days (`lookahead_days`). Normalise each to `id`, `updated`, `summary`, `description`, `location`, `start`, `end`, `content_hash`. Identity is `id` + `updated`, so an edit is distinguishable.
 2. **Grace** — an event is *pending* until it has sat unmodified for the grace period (10 minutes). Edits reset the timer; a pending event force-commits once its start is within `force_commit_leadtime` (1 hour); an event removed before committing is dropped. After commit, a further edit re-opens it.
-3. **Classify** — Jev (`typesafe-sdk`, `model: jev-latest`) answers one Noul: does this event describe the user taking a journey with at least one train or plane leg? Below the 0.5 threshold the event is dropped; above it, extraction runs.
+3. **Classify** — Jev (`typesafe-sdk` pointed at OpenRouter's `/api/v1/systemone`, `model: jev-latest`) answers one Noul: does this event describe the user taking a journey with at least one train or plane leg? Below the 0.5 threshold the event is dropped; above it, extraction runs.
 4. **Extract** — DeepSeek Flash (OpenRouter, JSON-schema `response_format`) returns a `legs[]`: per leg `mode` (`flight | rail | transit | walk | other`), `operator`, `origin_name`, `dest_name`, scheduled departure/arrival, and `flight_number` for flights only. No headcode. One retry, then drop on invalid.
 5. **Resolve** — the place names are matched against bundled reference data to a CRS station code or IATA airport code (`Kings Cross` → `KGX`, `Cambridge North` → `CMB`). An unresolved leg is stored but not polled.
 6. **Poll** — one poller per *pollable* leg (rail or flight, resolved, with a known departure time), driven by a single tick loop every ~15–30 s.
@@ -51,8 +51,7 @@ All API credentials use the `_API_KEY` suffix; Google-OAuth credentials are kept
 
 | Variable | Purpose |
 | --- | --- |
-| `TYPESAFE_API_KEY` | Jev classifier |
-| `OPENROUTER_API_KEY` | DeepSeek Flash extractor |
+| `OPENROUTER_API_KEY` | Jev classifier (via OpenRouter System One) and DeepSeek Flash extractor |
 | `LDBWS_API_KEY` | National Rail live departure boards |
 | `AIRLABS_API_KEY` | Flight status |
 | `GOOGLE_CALENDAR_ID` | Calendar to watch |

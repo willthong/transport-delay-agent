@@ -59,7 +59,7 @@ def _client(handler: Handler) -> tuple[TypeSafeClient, list[httpx2.Request]]:
         return handler(request)
 
     client = TypeSafeClient(
-        api_key="test-typesafe-api-key",
+        api_key="test-openrouter-api-key",
         model=MODEL,
         transport=httpx2.MockTransport(record),
         # Zero backoff keeps the retry tests fast while still exercising the SDK's retry loop.
@@ -157,3 +157,20 @@ def test_classify_logs_event_noul_model_and_usage_on_both_paths(settings, caplog
     assert MODEL in logged
     assert "input_tokens=41" in logged
     assert "output_tokens=2" in logged
+
+
+def test_classifier_builds_its_client_against_openrouter_with_the_shared_key(settings, monkeypatch):
+    """One OpenRouter key fronts Jev too: the SDK is pointed at OpenRouter's System One endpoint."""
+    captured: dict[str, Any] = {}
+
+    class RecordingClient:
+        def __init__(self, **kwargs: Any) -> None:
+            captured.update(kwargs)
+
+    monkeypatch.setattr("transport_delay_agent.classifier.TypeSafeClient", RecordingClient)
+
+    JevClassifier(settings)
+
+    assert captured["base_url"] == "https://openrouter.ai/api"
+    assert captured["api_key"] == settings.openrouter_api_key.get_secret_value()
+    assert captured["model"] == MODEL
